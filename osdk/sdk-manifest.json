@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-024-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0240",
+  "ontologySha256": "f914c7e33dd827a7b111c4d343e31a758334d435b851b2d5c2e394a7a32a4e2a",
+  "ontologyMetadataSha256": "8a1052624278a76027184e8f9ff1950d48d894bc31b795c9bfb7ffba9018a426",
+  "sdkTreeSha256": "82a23f9d0fa6feeda7ccaf5b649a8218b3acf5873cc7321cbf98b565eac3e2db",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f3714badcb0446b6058c580e5cade13afd1522a2504da561b6ae8736d050e61a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1ef8fe7a5c77ec596d08e1fdec3940154ae3a7cfb2a0488abbd0b762bbe48b50"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "587dfa738e874dc99dba4c82f450eaa9f5cdd73836654bacaff23e819180e802"
+    },
+    {
+      "path": "sdk/ontology/actions/conductStandSurvey.ts",
+      "sha256": "1150b3d9d5191b8edfe999cac89d42d5e39298e3553f631b682748c45bfff79a"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeServiceOrder.ts",
+      "sha256": "ff5162693ab8161352ae6c995a1a6ee72ac272d7653b9e569cf4b30068a64cec"
+    },
+    {
+      "path": "sdk/ontology/actions/logServiceRecord.ts",
+      "sha256": "87cdc0d534ef0593ab63bddd98a69e2195132a4557c1fa72654d73574b16c150"
+    },
+    {
+      "path": "sdk/ontology/actions/requestHumanApproval.ts",
+      "sha256": "9d9dd70649efe555f6369389f7fd83a51c5ccf2f0b6bf0f3a8c076efcd9456a3"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFieldOperation.ts",
+      "sha256": "e4c9ddada08925a4cc635da0324e3183bcc7ff8dd01c1656b128b5516de1b89a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitComplianceAudit.ts",
+      "sha256": "f4db35a626123ad36a1c77e2e768f4baeb1f6b3786d8cc8b80de502fb1fd5b26"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7c73cdd1df76b6cfd989f466d20c6e88f8d1f503e094a12ebf51b8c722e661e4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9d62572ff6f34486bc1274dc69ee5d0db1d9b398818c2c4c7908923b3b1dc391"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceAuditEntry.ts",
+      "sha256": "343be2d13e5f4e73db7f7f84c2337391dd98b66fbca208f5a9a86de82ed0cce9"
+    },
+    {
+      "path": "sdk/ontology/objects/FieldOperation.ts",
+      "sha256": "449e37f20c138669c21cdde1cd55af76492868c4b61185eda03171d28bd584a7"
+    },
+    {
+      "path": "sdk/ontology/objects/ForestStand.ts",
+      "sha256": "eb4528349ce89e9ac671f9626b8f9c056374967bae0ee2caddc6fa92af4fecbc"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOrder.ts",
+      "sha256": "30058a8d113902be71ff02f12343df2c97634fab7b8f52c1e518d09e6ae1441e"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRecord.ts",
+      "sha256": "00c521c8a03dbd81027372b59f6c446047431bcab8a9a796625e863c2ff72d73"
+    },
+    {
+      "path": "sdk/ontology/objects/StandSurvey.ts",
+      "sha256": "6c1a4a6f66e43d748c1b6262940904a104d52913f9eb82c9ecdc4e0435eafe06"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
