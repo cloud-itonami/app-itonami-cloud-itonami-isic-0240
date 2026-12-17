@@ -1,6 +1,3 @@
-export { conductStandSurvey } from './actions/conductStandSurvey.js';
-export { intakeServiceOrder } from './actions/intakeServiceOrder.js';
-export { logServiceRecord } from './actions/logServiceRecord.js';
-export { requestHumanApproval } from './actions/requestHumanApproval.js';
-export { scheduleFieldOperation } from './actions/scheduleFieldOperation.js';
-export { submitComplianceAudit } from './actions/submitComplianceAudit.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

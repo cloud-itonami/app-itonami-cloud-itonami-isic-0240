@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace scheduleFieldOperation {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedCrewId: {
-      displayName: 'AssignedCrewId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -29,12 +47,6 @@ export namespace scheduleFieldOperation {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,35 +59,35 @@ export namespace scheduleFieldOperation {
       nullable: false;
       type: 'string';
     };
-    operationCode: {
-      displayName: 'OperationCode';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    operationCompleted: {
-      displayName: 'OperationCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    operationType: {
-      displayName: 'OperationType';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    scheduledEnd: {
-      displayName: 'ScheduledEnd';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    scheduledStart: {
-      displayName: 'ScheduledStart';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace scheduleFieldOperation {
   };
 
   /**
-   * Create and schedule a field operation based on survey results and advisor recommendations.
+   * Deterministically register a ISIC-0240 concept node from the official codebook.
    */
   export interface Params {
-    readonly assignedCrewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly operationCode: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly operationCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operationType: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace scheduleFieldOperation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create and schedule a field operation based on survey results and advisor recommendations.
+     * Deterministically register a ISIC-0240 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: scheduleFieldOperation.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<scheduleFieldOperation.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create and schedule a field operation based on survey results and advisor recommendations.
+ * Deterministically register a ISIC-0240 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assignedCrewId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} operationCode
- * @param {ActionParam.PrimitiveType<"boolean">} [operationCompleted]
- * @param {ActionParam.PrimitiveType<"string">} operationType
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledStart
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface scheduleFieldOperation extends ActionDefinition<scheduleFieldOperation.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'scheduleFieldOperation';
-    description: 'Create and schedule a field operation based on survey results and advisor recommendations.';
-    displayName: 'Schedule Field Operation';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0240 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FieldOperation: {
+      Isic0240ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: scheduleFieldOperation.ParamsDefinition;
-    rid: 'ri.action.schedule-field-operation';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'schedule-field-operation';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: scheduleFieldOperation.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'scheduleFieldOperation';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'schedule-field-operation';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const scheduleFieldOperation: scheduleFieldOperation = {
-  apiName: 'scheduleFieldOperation',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'schedule-field-operation',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
